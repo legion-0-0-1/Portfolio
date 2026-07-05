@@ -1,10 +1,16 @@
 import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
+import gsap from "gsap";
+import { Flip } from "gsap/Flip";
 import Card from "./components/Card";
 import CardOverlay from "./components/CardOverlay";
+import ConnectOverlay from "./components/ConnectOverlay";
 import Preloader from "./components/Preloader";
 import CustomCursor from "./components/CustomCursor";
-import portrait from "./assets/portrait.png";
+import portrait from "./assets/portrait.webp";
 import "./App.css";
+
+gsap.registerPlugin(Flip);
 
 const INITIAL_CARDS = [
   {
@@ -133,11 +139,11 @@ const INITIAL_CARDS = [
         "Technology changes constantly, so I focus less on mastering a single tool and more on understanding how to solve problems. Every new framework, language, or AI workflow simply becomes another way to build better products.",
 
       sections: [
-        { heading: "Frontend", body: "HTML\nCSS\nJavaScript\nReact\nGSAP" },
-        { heading: "Development", body: "Shopify\nGit\nGitHub\nVS Code" },
+        { heading: "Frontend", pills: ["HTML", "CSS", "JavaScript", "React", "GSAP"] },
+        { heading: "Development", pills: ["Shopify", "Git", "GitHub", "VS Code"] },
         {
           heading: "Creative",
-          body: "Figma\nPrompt Engineering\nChatGPT\nClaude\nCursor",
+          pills: ["Figma", "Prompt Engineering", "ChatGPT", "Claude", "Cursor"],
         },
       ],
 
@@ -241,8 +247,12 @@ function App() {
 
   const [isLoading, setIsLoading] = useState(true);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isConnectOpen, setIsConnectOpen] = useState(false);
 
   const cardElementRefs = useRef({});
+  const gridRef = useRef(null);
+  const heroNameDRef = useRef(null);
+  const heroNameSRef = useRef(null);
 
   useEffect(() => {
     document.body.classList.toggle("no-scroll", isLoading || isMobileMenuOpen);
@@ -275,6 +285,49 @@ function App() {
     setHiddenCardId(null);
   };
 
+  const handleConnectOpen = () => {
+    setIsMobileMenuOpen(false);
+    setIsConnectOpen(true);
+  };
+
+  const handleLayoutChange = (nextLayout) => {
+    if (nextLayout === layout) return;
+
+    const elements = Object.values(cardElementRefs.current).filter(Boolean);
+    const state = Flip.getState(elements);
+
+    const gridEl = gridRef.current;
+    const startHeight = gridEl ? gridEl.getBoundingClientRect().height : null;
+
+    // Force the DOM to update synchronously so Flip can read the
+    // post-change layout immediately, before animating from the old one.
+    flushSync(() => setLayout(nextLayout));
+
+    document.body.classList.add("is-flipping");
+
+    // Flip's `absolute: true` temporarily pulls the cards out of normal
+    // flow, which lets the grid container collapse mid-animation (since
+    // it has no in-flow children to size itself against). That collapse
+    // is what caused the "smooth transition, then disappear/reappear"
+    // glitch — locking the height for the animation's duration prevents it.
+    if (gridEl && startHeight != null) {
+      gsap.set(gridEl, { height: startHeight });
+    }
+
+    Flip.from(state, {
+      duration: 0.65,
+      ease: "power3.inOut",
+      absolute: true,
+      stagger: 0.03,
+      onComplete: () => {
+        document.body.classList.remove("is-flipping");
+        if (gridEl) {
+          gsap.set(gridEl, { height: "auto", clearProps: "height" });
+        }
+      },
+    });
+  };
+
   const activeIndex = cards.findIndex((card) => card.id === activeCardId);
   const activeCard = activeIndex >= 0 ? cards[activeIndex] : null;
 
@@ -284,7 +337,10 @@ function App() {
       <CustomCursor />
 
       {isLoading && (
-        <Preloader onComplete={() => setIsLoading(false)} />
+        <Preloader
+          onComplete={() => setIsLoading(false)}
+          targetRefs={{ d: heroNameDRef, s: heroNameSRef }}
+        />
       )}
 
       <nav className="portfolio-nav">
@@ -293,7 +349,10 @@ function App() {
           className="portfolio-brand"
           onClick={(e) => handleNavClick(cards[0].id, e)}
         >
-          <img src={portrait} alt="Portrait" className="brand-mark" />
+          <span className="brand-mark">
+            <span className="brand-letter">D</span>
+            <span className="brand-letter">S</span>
+          </span>
         </button>
 
         <div className="portfolio-nav-links">
@@ -314,10 +373,7 @@ function App() {
 
         <div className="portfolio-nav-right">
 
-          <button
-            className="portfolio-status"
-            onClick={(e) => handleNavClick("next", e)}
-          >
+          <button className="portfolio-status" onClick={handleConnectOpen}>
             <span className="status-dot" />
             Available for Freelance
           </button>
@@ -356,10 +412,7 @@ function App() {
           </button>
         ))}
 
-        <button
-          className="mobile-nav-status"
-          onClick={(e) => handleNavClick("next", e)}
-        >
+        <button className="mobile-nav-status" onClick={handleConnectOpen}>
           <span className="status-dot" />
           Available for Freelance
         </button>
@@ -376,7 +429,20 @@ function App() {
           </div>
 
           <h1 className="hero-title">
-            Building interfaces with <em>crafted</em> intuition.
+            Hey there — I am{" "}
+            <em>
+              <span className="same-line">
+              <span className="hero-name-letter" ref={heroNameDRef}>
+                D
+              </span>
+              ilpreet {" "}</span>
+              <span> </span>
+              <span className="same-line">
+              <span className="hero-name-letter" ref={heroNameSRef}>
+                S
+              </span>
+              ingh.</span>
+            </em>
           </h1>
 
           <p className="hero-subtitle">
@@ -412,7 +478,7 @@ function App() {
         <div className="view-toggle">
           <button
             className={layout === "grid" ? "active" : ""}
-            onClick={() => setLayout("grid")}
+            onClick={() => handleLayoutChange("grid")}
             aria-label="Grid view"
           >
             <GridIcon />
@@ -420,7 +486,7 @@ function App() {
 
           <button
             className={layout === "list" ? "active" : ""}
-            onClick={() => setLayout("list")}
+            onClick={() => handleLayoutChange("list")}
             aria-label="List view"
           >
             <ListIcon />
@@ -429,7 +495,10 @@ function App() {
 
       </section>
 
-      <main className={`portfolio-grid ${layout === "list" ? "is-list" : ""}`}>
+      <main
+        ref={gridRef}
+        className={`portfolio-grid ${layout === "list" ? "is-list" : ""}`}
+      >
 
         {cards.map((card, index) => (
 
@@ -459,6 +528,10 @@ function App() {
           onClose={handleCardClose}
         />
 
+      )}
+
+      {isConnectOpen && (
+        <ConnectOverlay onClose={() => setIsConnectOpen(false)} />
       )}
 
     </>

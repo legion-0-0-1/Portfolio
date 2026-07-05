@@ -12,14 +12,24 @@ function DownloadIcon() {
   );
 }
 
-function Section({ heading, body, quote }) {
+function Section({ heading, body, quote, pills }) {
   return (
     <section className={`popup-section reveal ${quote ? "is-quote" : ""}`}>
       <h4>{heading}</h4>
 
-      <p style={{ whiteSpace: "pre-wrap", margin: 0 }}>
-        {quote ? `"${body}"` : body}
-      </p>
+      {pills ? (
+        <div className="popup-pill-list">
+          {pills.map((item) => (
+            <span key={item} className="popup-pill">
+              {item}
+            </span>
+          ))}
+        </div>
+      ) : (
+        <p style={{ whiteSpace: "pre-wrap", margin: 0 }}>
+          {quote ? `"${body}"` : body}
+        </p>
+      )}
     </section>
   );
 }
@@ -97,6 +107,7 @@ export function CardBack({ content, index, onClose }) {
               heading={section.heading}
               body={section.body}
               quote={section.quote}
+              pills={section.pills}
             />
           ))}
 
@@ -144,15 +155,27 @@ function getExpandedRect() {
   const vw = window.innerWidth;
   const vh = window.innerHeight;
 
-  const maxHeight = vh * 0.82;
-  const maxWidth = vw * 0.88;
+  const isMobile = vw <= 860;
 
-  let height = maxHeight;
-  let width = height * (4 / 3);
+  let width;
+  let height;
 
-  if (width > maxWidth) {
-    width = maxWidth;
-    height = width * (3 / 4);
+  if (isMobile) {
+    // Near-fullscreen, no fixed aspect ratio — leaves room for
+    // the stacked content instead of squeezing it into a landscape box.
+    width = vw * 0.94;
+    height = vh * 0.9;
+  } else {
+    const maxHeight = vh * 0.82;
+    const maxWidth = vw * 0.88;
+
+    height = maxHeight;
+    width = height * (4 / 3);
+
+    if (width > maxWidth) {
+      width = maxWidth;
+      height = width * (3 / 4);
+    }
   }
 
   return {

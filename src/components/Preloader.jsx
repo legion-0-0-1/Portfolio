@@ -1,12 +1,17 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import { Flip } from "gsap/Flip";
 
-export default function Preloader({ onComplete }) {
+gsap.registerPlugin(Flip);
+
+export default function Preloader({ onComplete, targetRefs }) {
   const [count, setCount] = useState(0);
-  const rootRef = useRef(null);
+
   const panelTopRef = useRef(null);
   const panelBottomRef = useRef(null);
-  const contentRef = useRef(null);
+  const metaRef = useRef(null);
+  const letterDRef = useRef(null);
+  const letterSRef = useRef(null);
 
   useEffect(() => {
     const reduceMotion = window.matchMedia(
@@ -19,9 +24,32 @@ export default function Preloader({ onComplete }) {
       defaults: { ease: "power2.inOut" },
     });
 
+    const flyLettersHome = () => {
+      const dTarget = targetRefs?.d?.current;
+      const sTarget = targetRefs?.s?.current;
+
+      if (dTarget && letterDRef.current) {
+        Flip.fit(letterDRef.current, dTarget, {
+          duration: 0.9,
+          ease: "power4.inOut",
+          scale: true,
+          absolute: true,
+        });
+      }
+
+      if (sTarget && letterSRef.current) {
+        Flip.fit(letterSRef.current, sTarget, {
+          duration: 0.9,
+          ease: "power4.inOut",
+          scale: true,
+          absolute: true,
+        });
+      }
+    };
+
     if (reduceMotion) {
       setCount(100);
-      tl.to({}, { duration: 0.2 }).call(() => onComplete?.());
+      tl.to({}, { duration: 0.15 }).call(() => onComplete?.());
     } else {
       tl.to(counter, {
         value: 100,
@@ -30,14 +58,15 @@ export default function Preloader({ onComplete }) {
         onUpdate: () => setCount(Math.floor(counter.value)),
       })
         .to(
-          contentRef.current,
+          metaRef.current,
           { opacity: 0, y: -12, duration: 0.4, ease: "power2.in" },
           "+=0.15"
         )
+        .call(flyLettersHome, null, "-=0.05")
         .to(
           panelTopRef.current,
           { yPercent: -100, duration: 0.9, ease: "power4.inOut" },
-          "-=0.05"
+          "<"
         )
         .to(
           panelBottomRef.current,
@@ -52,9 +81,24 @@ export default function Preloader({ onComplete }) {
   }, []);
 
   return (
-    <div className="preloader" ref={rootRef} aria-hidden="true">
-      <div className="preloader-panel preloader-panel-top" ref={panelTopRef}>
-        <div className="preloader-content" ref={contentRef}>
+    <div className="preloader" aria-hidden="true">
+      <div className="preloader-panel preloader-panel-top" ref={panelTopRef} />
+      <div
+        className="preloader-panel preloader-panel-bottom"
+        ref={panelBottomRef}
+      />
+
+      <div className="preloader-content">
+        <div className="preloader-monogram">
+          <span className="preloader-letter" ref={letterDRef}>
+            D
+          </span>
+          <span className="preloader-letter" ref={letterSRef}>
+            S
+          </span>
+        </div>
+
+        <div className="preloader-meta" ref={metaRef}>
           <div className="preloader-eyebrow">
             <span className="preloader-eyebrow-dash" />
             Artifact Journal
@@ -72,11 +116,6 @@ export default function Preloader({ onComplete }) {
           <p className="preloader-caption">Compiling the archive…</p>
         </div>
       </div>
-
-      <div
-        className="preloader-panel preloader-panel-bottom"
-        ref={panelBottomRef}
-      />
     </div>
   );
 }
