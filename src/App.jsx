@@ -7,7 +7,7 @@ import CardOverlay from "./components/CardOverlay";
 import ConnectOverlay from "./components/ConnectOverlay";
 import Preloader from "./components/Preloader";
 import CustomCursor from "./components/CustomCursor";
-import portrait from "./assets/portrait.webp";
+import portrait from "./assets/files/portrait.webp";
 import "./App.css";
 
 gsap.registerPlugin(Flip);
@@ -458,7 +458,23 @@ function App() {
         </div>
 
         <div className="hero-visual">
-          <img src={portrait} alt="Portrait" className="hero-visual-photo" />
+          <div className="hero-visual">
+  <img
+    src={portrait}
+    alt="Portrait"
+    className="hero-visual-photo"
+    width="600"
+    height="600"
+    loading="eager"
+    fetchpriority="high"
+    decoding="async"
+  />
+
+  <div className="hero-visual-tag">
+    <span className="status-dot" />
+    Available for collaboration
+  </div>
+</div>
 
           <div className="hero-visual-tag">
             <span className="status-dot" />

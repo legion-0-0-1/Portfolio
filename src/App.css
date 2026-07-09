@@ -460,6 +460,7 @@
     overflow:hidden;
     display:grid;
     place-items:center;
+    width: 100%;
 
     clip-path:polygon(5% 0%, 100% 0%, 95% 100%, 0% 100%);
 
