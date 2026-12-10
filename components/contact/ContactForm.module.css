@@ -1,0 +1,112 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.input, .textarea {
+  background: var(--carbon);
+  border: 1px solid var(--divider);
+  padding: 16px;
+  color: var(--offwhite);
+  font-family: var(--font-body);
+  font-size: 1rem; /* ≥16px prevents iOS Safari from zooming in on focus */
+  transition: border-color 0.3s, box-shadow 0.3s;
+  outline: none;
+  border-radius: 2px;
+  width: 100%;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: #5c5c5c;
+}
+
+.textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+/* Red Focus Glow */
+.input:focus, .textarea:focus {
+  border-color: var(--crimson);
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.25);
+}
+
+/* Only flag invalid fields after the user has typed something */
+.input:user-invalid, .textarea:user-invalid {
+  border-color: #b45309;
+}
+
+.submit {
+  background: var(--offwhite);
+  color: var(--void);
+  padding: 16px 32px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transition: background 0.3s, color 0.3s, opacity 0.3s;
+  align-self: flex-start;
+}
+
+.submit:hover:not(:disabled) {
+  background: var(--crimson);
+  color: var(--offwhite);
+}
+
+.submit:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+@media (max-width: 480px) {
+  .submit {
+    align-self: stretch;
+  }
+}
+
+.status:empty {
+  display: none;
+}
+
+.success,
+.error {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  padding: 12px 16px;
+  border-left: 2px solid;
+  background: var(--carbon);
+}
+
+.success {
+  color: var(--offwhite);
+  border-color: #16a34a;
+}
+
+.error {
+  color: #fca5a5;
+  border-color: var(--crimson);
+}
+
+.error a {
+  color: var(--offwhite);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,51 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+import { useSound } from './SoundProvider';
+import styles from './SoundPrompt.module.css';
+
+export default function SoundPrompt() {
+  const { showPrompt, enableSound, disableSound } = useSound();
+  const [visible, setVisible] = useState(false);
+  const primaryRef = useRef<HTMLButtonElement>(null);
+
+  // Mount first, then flip the class on the next frame so the fade-in transition actually runs
+  useEffect(() => {
+    if (!showPrompt) {
+      setVisible(false);
+      return;
+    }
+    const id = requestAnimationFrame(() => {
+      setVisible(true);
+      primaryRef.current?.focus({ preventScroll: true });
+    });
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && disableSound();
+    window.addEventListener('keydown', onKey);
+    return () => {
+      cancelAnimationFrame(id);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [showPrompt, disableSound]);
+
+  if (!showPrompt) return null;
+
+  return (
+    <div className={`${styles.overlay} ${visible ? styles.isVisible : ''}`}>
+      <div className={styles.card} role="dialog" aria-modal="true" aria-labelledby="sound-title" aria-describedby="sound-desc">
+        <h2 id="sound-title" className={styles.title}>Enable sound?</h2>
+        <p id="sound-desc" className={styles.desc}>
+          This site has subtle ambient audio and interface sounds. You can change this anytime from the bar at the
+          bottom of the screen.
+        </p>
+        <div className={styles.buttons}>
+          <button type="button" className={`${styles.btn} ${styles.btnSecondary}`} onClick={disableSound}>
+            Keep Muted
+          </button>
+          <button ref={primaryRef} type="button" className={`${styles.btn} ${styles.btnPrimary}`} onClick={enableSound}>
+            Enable Sound
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

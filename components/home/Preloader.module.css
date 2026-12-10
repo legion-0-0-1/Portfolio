@@ -1,0 +1,49 @@
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 10001; /* above the cursor canvas, header and sound prompt */
+  background-color: var(--void);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.8s var(--ease-wipe), visibility 0s linear 0.8s;
+}
+
+/* Applied once counting finishes: wipe up and out */
+.preloader.done {
+  transform: translateY(-101%);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Returning visitors / reduced motion: remove instantly */
+.preloader.skipped {
+  display: none;
+}
+
+.counter {
+  font-family: var(--font-mono);
+  font-size: clamp(3rem, 10vw, 6rem);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--offwhite);
+  line-height: 1;
+  margin-bottom: 24px;
+}
+
+.barContainer {
+  width: 200px;
+  height: 2px;
+  background-color: var(--divider);
+  position: relative;
+  overflow: hidden;
+}
+
+.barFill {
+  position: absolute;
+  inset: 0;
+  background-color: var(--crimson);
+  transform: scaleX(0); /* Updated via JS */
+  transform-origin: left;
+}
