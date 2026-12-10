@@ -1,0 +1,327 @@
+/* HEADER */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--header-h);
+  z-index: 9995; /* Above overlay */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--pad);
+  border-bottom: 1px solid var(--divider);
+  background: rgba(5, 5, 5, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: opacity 0.3s;
+}
+
+.wordmarkDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--crimson);
+}
+
+/* DESKTOP NAV */
+.nav {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .nav {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+  }
+}
+
+.navLink {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  transition: color 0.2s var(--ease-out);
+}
+
+.navLink:hover {
+  color: var(--offwhite);
+}
+
+.navLinkActive {
+  color: var(--crimson) !important;
+}
+
+/* MENU TRIGGER (MOBILE) */
+.menuTrigger {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 10000;
+  pointer-events: auto;
+  min-height: 44px;
+  padding: 0 4px;
+}
+
+@media (min-width: 900px) {
+  .menuTrigger {
+    display: none;
+  }
+}
+
+.triggerText {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--offwhite);
+  width: 45px;
+  height: 16px;
+  overflow: hidden; /* CRITICAL FIX: Hides the incoming text */
+}
+
+.menuLabel, .closeLabel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  transition: transform 0.3s var(--ease-out), opacity 0.3s;
+}
+
+.menuLabel {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.closeLabel {
+  transform: translateY(100%);
+  opacity: 0;
+}
+
+.menuTrigger.isOpen .menuLabel {
+  transform: translateY(-100%);
+  opacity: 0;
+}
+
+.menuTrigger.isOpen .closeLabel {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.iconBars {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 20px;
+}
+
+.iconBars span {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background-color: var(--offwhite);
+  transition: transform 0.3s var(--ease-out);
+}
+
+/* Morph into X */
+.menuTrigger.isOpen .iconBars span:first-child {
+  transform: translateY(3px) rotate(45deg);
+}
+
+.menuTrigger.isOpen .iconBars span:last-child {
+  transform: translateY(-3px) rotate(-45deg);
+}
+
+/* HEADER STATE ON MENU OPEN */
+.headerMenuOpen {
+  background: transparent !important;
+  border-bottom-color: transparent !important;
+  backdrop-filter: none !important;
+  pointer-events: none;
+}
+
+.headerMenuOpen .nav,
+.headerMenuOpen .wordmark {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* HUD BAR */
+.hudBar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: var(--hud-h);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--pad);
+  border-top: 1px solid var(--divider);
+  background: var(--void);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hudLeft, .hudRight {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.hudLeft {
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.hudStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  animation: statusIn 0.5s var(--ease-out);
+}
+
+.hudStatusDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--crimson);
+  animation: blink 1.6s ease-in-out infinite;
+}
+
+@keyframes statusIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+.hudChip {
+  border: 1px solid var(--divider);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.65rem;
+  color: var(--muted);
+  transition: border-color 0.3s, color 0.3s;
+}
+
+.hudChip:hover {
+  border-color: var(--divider-bright);
+  color: var(--offwhite);
+}
+
+/* Small screens: no keyboard shortcuts, not enough room for the status ticker */
+@media (max-width: 640px) {
+  .hudStatus,
+  .hudChip {
+    display: none;
+  }
+}
+
+/* HUD CORNERS */
+.corner {
+  position: fixed;
+  z-index: 90;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--muted);
+  pointer-events: none;
+  text-transform: uppercase;
+  /* small backing chip so the labels stay legible when page content scrolls underneath */
+  padding: 3px 6px;
+  margin: -3px -6px;
+  background: rgba(5, 5, 5, 0.75);
+  border-radius: 2px;
+}
+
+@media (max-width: 1023px) {
+  .corner {
+    display: none;
+  }
+}
+
+.topLeft { top: calc(var(--header-h) + 16px); left: var(--pad); }
+.topRight { top: calc(var(--header-h) + 16px); right: var(--pad); }
+.bottomLeft { bottom: calc(var(--hud-h) + 16px); left: var(--pad); }
+.bottomRight { bottom: calc(var(--hud-h) + 16px); right: var(--pad); }
+
+/* Add this to the bottom */
+.soundToggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 1px solid var(--divider);
+  padding: 4px 8px;
+  border-radius: 4px;
+  color: var(--muted);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.3s, border-color 0.3s;
+}
+
+.soundToggle:hover {
+  border-color: var(--divider-bright);
+  color: var(--offwhite);
+}
+
+.soundToggle[aria-pressed="true"] {
+  color: var(--crimson);
+  border-color: var(--crimson);
+}
+
+.soundBars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 10px;
+}
+
+.soundBar {
+  width: 2px;
+  background-color: currentColor;
+  border-radius: 1px;
+  transition: height 0.2s;
+}
+
+.soundToggle[aria-pressed="true"] .soundBar {
+  animation: barBounce 0.8s ease-in-out infinite alternate;
+}
+
+.soundToggle[aria-pressed="true"] .soundBar:nth-child(1) { height: 100%; animation-delay: 0s; }
+.soundToggle[aria-pressed="true"] .soundBar:nth-child(2) { height: 60%; animation-delay: 0.2s; }
+.soundToggle[aria-pressed="true"] .soundBar:nth-child(3) { height: 80%; animation-delay: 0.4s; }
+
+@keyframes barBounce {
+  0% { transform: scaleY(0.4); }
+  100% { transform: scaleY(1); }
+}

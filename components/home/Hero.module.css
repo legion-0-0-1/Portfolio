@@ -1,0 +1,263 @@
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: calc(var(--header-h) + 40px) var(--pad) calc(var(--hud-h) + 80px);
+  max-width: var(--max);
+  margin: 0 auto;
+  /* REMOVED overflow: hidden so the rings can bleed out if needed */
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  width: 100%;
+  z-index: 10;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: 7fr 5fr;
+  }
+}
+
+.left {
+  position: relative;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.eyebrowDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--crimson);
+}
+
+.title {
+  font-family: var(--font-display);
+  /* Scales with width *and* height so the intro + CTAs stay above the fold on laptop screens */
+  font-size: clamp(2.6rem, min(7vw, 10.5vh), 8rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.lineWrapper {
+  overflow: hidden;
+  display: block;
+  /* FIX: Adds breathing room for cursive descenders */
+  padding-bottom: 0.15em;
+  margin-bottom: -0.15em;
+}
+
+.lineInner {
+  display: block;
+  transform: translateY(110%);
+  transition: transform 1s var(--ease-out);
+}
+
+:global(body.loaded) .lineInner {
+  transform: translateY(0);
+}
+
+:global(body.loaded) .line1 { transition-delay: 0.1s; }
+:global(body.loaded) .line2 { transition-delay: 0.2s; }
+:global(body.loaded) .line3 { transition-delay: 0.3s; }
+:global(body.loaded) .line4 { transition-delay: 0.4s; }
+
+.serifItalic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--crimson);
+  text-transform: lowercase;
+}
+
+.stroke {
+  -webkit-text-stroke: 1px var(--offwhite);
+  color: transparent;
+}
+
+.support {
+  margin-top: 32px;
+  max-width: 44ch;
+  font-size: clamp(1rem, 1.2vw, 1.1rem);
+  color: #a3a3a3;
+  line-height: 1.6;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 1s var(--ease-out) 0.6s, transform 1s var(--ease-out) 0.6s;
+}
+
+:global(body.loaded) .support {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 40px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 1s var(--ease-out) 0.7s, transform 1s var(--ease-out) 0.7s;
+}
+
+:global(body.loaded) .ctas {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.btnPrimary {
+  display: inline-block;
+  text-align: center;
+  background: var(--offwhite);
+  color: var(--void);
+  padding: 16px 32px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transition: background 0.3s, color 0.3s, transform 0.25s var(--ease-out);
+}
+
+.btnPrimary:hover {
+  background: var(--crimson);
+  color: var(--offwhite);
+}
+
+.btnSecondary {
+  display: inline-block;
+  text-align: center;
+  border: 1px solid var(--divider-bright);
+  color: var(--offwhite);
+  padding: 16px 32px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transition: border-color 0.3s, color 0.3s, transform 0.25s var(--ease-out);
+}
+
+.btnSecondary:hover {
+  border-color: var(--crimson);
+  color: var(--crimson);
+}
+
+.ghost {
+  position: absolute;
+  top: 10%;
+  left: -5%;
+  font-family: var(--font-display);
+  font-size: clamp(200px, 32vw, 520px);
+  font-weight: 700;
+  color: rgba(242, 240, 235, 0.025);
+  line-height: 1;
+  pointer-events: none;
+  z-index: 1;
+  /* Prevent ghost from causing horizontal scroll */
+  user-select: none;
+  white-space: nowrap;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+}
+
+.spine {
+  display: none;
+}
+
+/* Vertical label in the right-hand gutter. Uses writing-mode (not a rotate transform) so its
+   position doesn't depend on its own length: it stays centred between header and HUD bar and
+   never runs into the header or the "01 — HOME" corner label. Hidden on short viewports. */
+@media (min-width: 1100px) and (min-height: 700px) {
+  .spine {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: absolute;
+    right: calc(var(--pad) / 2 - 0.5em);
+    top: 50%;
+    transform: translateY(-50%);
+    writing-mode: vertical-rl;
+    max-height: calc(100% - var(--header-h) - var(--hud-h) - 160px);
+    overflow: hidden;
+    z-index: 5;
+    pointer-events: none;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+  
+  .spineDot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background-color: var(--crimson);
+  }
+}
+
+.bracket {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-color: var(--divider);
+  border-style: solid;
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-out);
+  pointer-events: none;
+}
+
+.hero:hover .bracket {
+  opacity: 1;
+}
+
+.bracketTL {
+  top: calc(var(--header-h) + 40px);
+  left: var(--pad);
+  border-width: 1px 0 0 1px;
+}
+
+.bracketBR {
+  bottom: 40px;
+  right: var(--pad);
+  border-width: 0 1px 1px 0;
+}
+
+/* Small phones: stack CTAs full-width so they never overflow */
+@media (max-width: 480px) {
+  .ctas {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btnPrimary,
+  .btnSecondary {
+    padding: 16px 24px;
+  }
+}

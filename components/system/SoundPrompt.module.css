@@ -1,0 +1,91 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(5, 5, 5, 0.85);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s var(--ease-out);
+}
+
+.overlay.isVisible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.card {
+  background: var(--carbon);
+  border: 1px solid var(--divider-bright);
+  padding: clamp(28px, 6vw, 48px);
+  border-radius: 8px;
+  text-align: center;
+  width: 100%;
+  max-width: 420px;
+  transform: translateY(20px);
+  transition: transform 0.6s var(--ease-out);
+}
+
+.overlay.isVisible .card {
+  transform: translateY(0);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  color: var(--offwhite);
+  margin-bottom: 12px;
+}
+
+.desc {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 32px;
+  line-height: 1.5;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.btn {
+  padding: 12px 24px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  border-radius: 4px;
+  cursor: pointer;
+  flex: 1 1 140px;
+  transition: background-color 0.3s var(--ease-out), border-color 0.3s var(--ease-out), color 0.3s var(--ease-out);
+}
+
+.btnPrimary {
+  background: var(--crimson);
+  color: var(--offwhite);
+  border: 1px solid var(--crimson);
+}
+
+.btnPrimary:hover {
+  background: var(--signal);
+  border-color: var(--signal);
+}
+
+.btnSecondary {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--divider-bright);
+}
+
+.btnSecondary:hover {
+  color: var(--offwhite);
+  border-color: var(--offwhite);
+}

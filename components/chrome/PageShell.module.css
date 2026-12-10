@@ -1,0 +1,41 @@
+.page {
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: calc(var(--header-h) + clamp(56px, 8vw, 96px)) var(--pad) calc(var(--hud-h) + clamp(64px, 8vw, 120px));
+}
+
+.header {
+  margin-bottom: clamp(32px, 4vw, 48px);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--crimson);
+  margin-bottom: 16px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 5.4vw, 4.6rem);
+  font-weight: 600;
+  text-transform: uppercase;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  max-width: 18ch;
+  text-wrap: balance;
+}
+
+.intro {
+  margin-top: 24px;
+  max-width: 62ch;
+  color: #a3a3a3; /* a touch brighter than --muted for long-form body copy contrast */
+  font-size: clamp(1rem, 1.2vw, 1.1rem);
+  line-height: 1.7;
+}
+
+.intro p + p {
+  margin-top: 16px;
+}

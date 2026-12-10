@@ -1,0 +1,123 @@
+.timeline {
+  margin-top: 40px;
+  border-top: 1px solid var(--divider);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--divider);
+  position: relative;
+  transition: background 0.4s var(--ease-out);
+}
+
+@media (min-width: 768px) {
+  .row {
+    grid-template-columns: 160px 1fr 1fr;
+    gap: 40px;
+  }
+}
+
+/* Add transition to the children (the text) instead of the row */
+.row > div {
+  transition: transform 0.4s var(--ease-out);
+}
+
+/* The red left border */
+.row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background-color: var(--crimson);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.4s var(--ease-out);
+}
+
+/* Hover states (real hover devices only, so taps on phones don't leave rows stuck shifted) */
+@media (hover: hover) {
+  .row:hover {
+    background: linear-gradient(90deg, rgba(20, 20, 20, 0) 0%, rgba(20, 20, 20, 1) 100%);
+  }
+
+  /* Shift only the children right */
+  .row:hover > div {
+    transform: translateX(18px);
+  }
+
+  /* Reveal the border */
+  .row:hover::before {
+    transform: scaleY(1);
+  }
+}
+
+.year {
+  font-family: var(--font-mono);
+  color: var(--crimson);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.role {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--offwhite);
+}
+
+.org {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.desc {
+  font-size: 0.9rem;
+  color: #a3a3a3;
+  line-height: 1.6;
+}
+
+.org a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: var(--divider-bright);
+  text-underline-offset: 4px;
+  transition: color 0.3s;
+}
+
+.org a:hover {
+  color: var(--crimson);
+}
+
+.desc ul {
+  list-style: disc;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.desc li {
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.desc li::marker {
+  color: var(--crimson);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
