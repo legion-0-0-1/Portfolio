@@ -18,6 +18,8 @@
 }
 
 .wordmark {
+  min-height: 44px;
+  padding: 8px 12px 8px 0;
   font-family: var(--font-display);
   font-weight: 600;
   font-size: 1.2rem;
@@ -44,22 +46,31 @@
 @media (min-width: 900px) {
   .nav {
     display: flex;
-    gap: 32px;
+    gap: 4px;
     align-items: center;
+    margin-right: -14px; /* keep the last label aligned with the page edge despite its padding */
   }
 }
 
 .navLink {
+  /* a generous hit area around the small label, not just the text itself */
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 4px;
   font-family: var(--font-mono);
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--muted);
-  transition: color 0.2s var(--ease-out);
+  transition: color 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
 }
 
 .navLink:hover {
   color: var(--offwhite);
+  background-color: rgba(242, 240, 235, 0.06);
 }
 
 .navLinkActive {
