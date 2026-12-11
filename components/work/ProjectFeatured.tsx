@@ -1,62 +1,89 @@
+'use client';
+
+import Image from 'next/image';
+import { useRef } from 'react';
 import styles from './ProjectFeatured.module.css';
 
 const YEAR = '2026';
+const LIVE_URL = 'https://section-forge.vercel.app/';
 
 export default function ProjectFeatured() {
+  const linkRef = useRef<HTMLAnchorElement>(null);
+
+  // People naturally click the screenshot first — bring the "Visit live site" button into view and flash it.
+  const revealLink = () => {
+    const link = linkRef.current;
+    if (!link) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const r = link.getBoundingClientRect();
+    const fullyVisible = r.top >= 80 && r.bottom <= window.innerHeight - 60;
+    if (!fullyVisible) link.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+    link.focus({ preventScroll: true });
+    link.classList.remove(styles.pulse);
+    void link.offsetWidth; // restart the animation if clicked again
+    link.classList.add(styles.pulse);
+  };
+
   return (
     <article className={styles.card}>
-      <div className={styles.media}>
+      <button type="button" className={styles.media} onClick={revealLink} aria-label="Show the link to the live Section Forge site">
         <div className={styles.glow} aria-hidden="true"></div>
-        
-        {/* eslint-disable-next-line @next/next/no-img-element -- remote screenshot service */}
-        <img
-          src="https://api.microlink.io/?url=https%3A%2F%2Fsection-forge.vercel.app%2F&screenshot=true&meta=false&embed=screenshot.url" 
-          alt="Screenshot of the Section Forge app dashboard"
+
+        <Image
+          src="/work/section-forge.png"
+          alt="Section Forge editor with a demo storefront open: element palette on the left, live canvas in the middle, page settings on the right"
           className={styles.image}
-          width={1280}
-          height={720}
-          loading="lazy"
-          decoding="async"
+          width={2160}
+          height={1350}
+          sizes="(min-width: 1024px) 60vw, 100vw"
+          priority
         />
-        
+
+        <span className={styles.hint} aria-hidden="true">
+          View live site <span className={styles.hintArrow}>→</span>
+        </span>
+
         <div className={styles.cornerGroupTop} aria-hidden="true">
           <span className={styles.corner}>FIG. 01</span>
           <span className={styles.corner}>WEB/PRODUCT</span>
         </div>
         <div className={styles.cornerGroupBottom} aria-hidden="true">
-          <span className={styles.corner}>16:9</span>
+          <span className={styles.corner}>EDITOR VIEW</span>
           <span className={styles.corner}>{YEAR}</span>
         </div>
-      </div>
-      
+      </button>
+
       <div className={styles.body}>
-        <h3 className={styles.title}>Section <span className={styles.titleRed}>Forge</span></h3>
+        <h3 className={styles.title}>
+          Section <span className={styles.titleRed}>Forge</span>
+        </h3>
         <p className={styles.desc}>
-          A dynamic UI generation tool that allows users to forge, customize, and export production-ready React components instantly.
+          A visual section builder: design storefront sections on a live canvas, then export clean HTML, CSS or
+          Shopify Liquid. Projects are saved right in the browser.
         </p>
-        <a href="https://section-forge.vercel.app/" target="_blank" rel="noopener noreferrer" className={styles.link}>
-          Explore Section Forge <span aria-hidden="true">↗</span>
+        <a ref={linkRef} href={LIVE_URL} target="_blank" rel="noopener noreferrer" className={styles.link}>
+          Visit live site <span aria-hidden="true">↗</span>
           <span className={styles.srOnly}> (opens in a new tab)</span>
         </a>
-        
-        <div className={styles.metaGrid}>
+
+        <dl className={styles.metaGrid}>
           <div>
-            <div className={styles.metaLabel}>Role</div>
-            <div className={styles.metaValue}>Developer, Designer, Ideator</div>
+            <dt className={styles.metaLabel}>Role</dt>
+            <dd className={styles.metaValue}>Developer, Designer, Ideator</dd>
           </div>
           <div>
-            <div className={styles.metaLabel}>Year</div>
-            <div className={styles.metaValue}>{YEAR}</div>
+            <dt className={styles.metaLabel}>Year</dt>
+            <dd className={styles.metaValue}>{YEAR}</dd>
           </div>
           <div>
-            <div className={styles.metaLabel}>Technologies</div>
-            <div className={styles.metaValue}>React, TypeScript, Tailwind CSS</div>
+            <dt className={styles.metaLabel}>Technologies</dt>
+            <dd className={styles.metaValue}>React, TypeScript, Tailwind CSS</dd>
           </div>
           <div>
-            <div className={styles.metaLabel}>Status</div>
-            <div className={styles.metaValue}>Up and Running</div>
+            <dt className={styles.metaLabel}>Status</dt>
+            <dd className={styles.metaValue}>Live</dd>
           </div>
-        </div>
+        </dl>
       </div>
     </article>
   );
