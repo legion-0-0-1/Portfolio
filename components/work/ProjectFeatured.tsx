@@ -1,32 +1,13 @@
-'use client';
-
 import Image from 'next/image';
-import { useRef } from 'react';
 import styles from './ProjectFeatured.module.css';
 
 const YEAR = '2026';
 const LIVE_URL = 'https://section-forge.vercel.app/';
 
 export default function ProjectFeatured() {
-  const linkRef = useRef<HTMLAnchorElement>(null);
-
-  // People naturally click the screenshot first — bring the "Visit live site" button into view and flash it.
-  const revealLink = () => {
-    const link = linkRef.current;
-    if (!link) return;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const r = link.getBoundingClientRect();
-    const fullyVisible = r.top >= 80 && r.bottom <= window.innerHeight - 60;
-    if (!fullyVisible) link.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
-    link.focus({ preventScroll: true });
-    link.classList.remove(styles.pulse);
-    void link.offsetWidth; // restart the animation if clicked again
-    link.classList.add(styles.pulse);
-  };
-
   return (
     <article className={styles.card}>
-      <button type="button" className={styles.media} onClick={revealLink} aria-label="Show the link to the live Section Forge site">
+      <a href={LIVE_URL} target="_blank" rel="noopener noreferrer" className={styles.media} aria-label="Open the live Section Forge site (opens in a new tab)">
         <div className={styles.glow} aria-hidden="true"></div>
 
         <Image
@@ -40,7 +21,7 @@ export default function ProjectFeatured() {
         />
 
         <span className={styles.hint} aria-hidden="true">
-          View live site <span className={styles.hintArrow}>→</span>
+          Open live site <span className={styles.hintArrow}>↗</span>
         </span>
 
         <div className={styles.cornerGroupTop} aria-hidden="true">
@@ -51,7 +32,7 @@ export default function ProjectFeatured() {
           <span className={styles.corner}>EDITOR VIEW</span>
           <span className={styles.corner}>{YEAR}</span>
         </div>
-      </button>
+      </a>
 
       <div className={styles.body}>
         <h3 className={styles.title}>
@@ -61,7 +42,7 @@ export default function ProjectFeatured() {
           A visual section builder: design storefront sections on a live canvas, then export clean HTML, CSS or
           Shopify Liquid. Projects are saved right in the browser.
         </p>
-        <a ref={linkRef} href={LIVE_URL} target="_blank" rel="noopener noreferrer" className={styles.link}>
+        <a href={LIVE_URL} target="_blank" rel="noopener noreferrer" className={styles.link}>
           Visit live site <span aria-hidden="true">↗</span>
           <span className={styles.srOnly}> (opens in a new tab)</span>
         </a>

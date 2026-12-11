@@ -37,7 +37,7 @@
   background-color: var(--carbon);
   border: 1px solid var(--divider);
   border-radius: 4px;
-  padding: 40px 32px;
+  padding: 32px 28px 28px;
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -72,10 +72,54 @@
 }
 
 .index {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   font-family: var(--font-mono);
   font-size: 0.75rem;
   color: var(--muted);
-  margin-bottom: auto;
+}
+
+.badge {
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--crimson);
+  border: 1px solid rgba(220, 38, 38, 0.5);
+  border-radius: 999px;
+  padding: 3px 8px;
+}
+
+/* Screenshot preview on the featured card — something real to click on */
+.thumb {
+  display: block;
+  margin-top: 20px;
+  aspect-ratio: 16 / 10;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid var(--divider);
+  background: var(--void);
+}
+
+.thumbImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+  filter: grayscale(0.6) brightness(0.8);
+  transition: filter 0.5s var(--ease-out), transform 0.6s var(--ease-out);
+}
+
+.card:hover .thumbImg,
+.card:focus-visible .thumbImg {
+  filter: none;
+  transform: scale(1.04);
+}
+
+.spacer {
+  flex: 1 1 auto;
+  min-height: 24px;
 }
 
 .title {
@@ -98,22 +142,125 @@
   font-size: 0.9rem;
   color: var(--muted);
   line-height: 1.5;
-  margin-bottom: 0;
-  max-width: calc(100% - 32px); /* leave room for the arrow */
+  margin-bottom: 24px;
 }
 
-.arrow {
+/* Always-visible call to action so the cards read as clickable, even on touch screens */
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
   font-family: var(--font-mono);
-  font-size: 1.2rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--offwhite);
-  transition: transform 0.3s var(--ease-out), color 0.3s;
-  position: absolute;
-  bottom: 32px;
-  right: 32px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--crimson);
+  transition: color 0.3s var(--ease-out);
 }
 
-.card:hover .arrow,
-.card:focus-visible .arrow {
-  transform: translate(4px, -4px);
+.ctaArrow {
+  display: inline-block;
   color: var(--crimson);
+  transition: transform 0.3s var(--ease-out);
+}
+
+.card:hover .cta,
+.card:focus-visible .cta {
+  color: var(--crimson);
+}
+
+.card:hover .ctaArrow,
+.card:focus-visible .ctaArrow {
+  transform: translateX(6px);
+}
+
+/* Section heading */
+.head {
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--crimson);
+  margin-bottom: 12px;
+}
+
+.eyebrowDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--crimson);
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--offwhite);
+  letter-spacing: -0.01em;
+}
+
+.headingMuted {
+  color: var(--muted);
+}
+
+/* One-time light sweep across each card as it appears, staggered — draws the eye to them */
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(242, 240, 235, 0.07) 48%, rgba(220, 38, 38, 0.1) 52%, transparent 65%);
+  transform: translateX(-110%);
+}
+
+:global(.reveal.in) > .card::after {
+  animation: sweep 1.3s var(--ease-out) forwards;
+  animation-delay: calc(0.5s + var(--i, 0) * 0.15s);
+}
+
+@keyframes sweep {
+  to {
+    transform: translateX(110%);
+  }
+}
+
+/* The featured card's arrow gently nudges now and then, hinting "go here" */
+.featured .ctaArrow {
+  animation: nudge 3.2s var(--ease-out) 2.5s infinite;
+}
+
+.featured:hover .ctaArrow,
+.featured:focus-visible .ctaArrow {
+  animation: none;
+}
+
+@keyframes nudge {
+  0%, 70%, 100% { transform: translateX(0); }
+  80% { transform: translateX(6px); }
+  90% { transform: translateX(0); }
+}
+
+/* Touch screens have no hover, so show the "active" accent line by default */
+@media (hover: none) {
+  .card::before {
+    transform: scaleX(0.25);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.reveal.in) > .card::after,
+  .featured .ctaArrow {
+    animation: none;
+  }
 }
