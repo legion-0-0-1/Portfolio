@@ -62,6 +62,12 @@ export default function ContactForm() {
         <textarea id="message" name="message" className={styles.textarea} required maxLength={5000} placeholder="Tell me about your project..." onKeyDown={type}></textarea>
       </div>
 
+      {/* Honeypot: hidden from people and screen readers; spam bots fill it in and get silently dropped */}
+      <div className={styles.honeypot} aria-hidden="true">
+        <label htmlFor="website">Website</label>
+        <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
+
       <button type="submit" className={styles.submit} disabled={status === 'loading'} aria-busy={status === 'loading'}>
         {status === 'loading' ? 'Sending…' : 'Send Message'}
       </button>
