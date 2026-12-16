@@ -1,17 +1,22 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { useSound } from './SoundProvider';
 import styles from './SoundPrompt.module.css';
 
 export default function SoundPrompt() {
   const { showPrompt, enableSound, disableSound } = useSound();
+  const pathname = usePathname();
+  // Never cover the contact form: people arrive there straight from Store Marshal. The question stays
+  // unanswered (nothing is saved), so it's still asked on the next page they open.
+  const open = showPrompt && pathname !== '/contact';
   const [visible, setVisible] = useState(false);
   const primaryRef = useRef<HTMLButtonElement>(null);
 
   // Mount first, then flip the class on the next frame so the fade-in transition actually runs
   useEffect(() => {
-    if (!showPrompt) {
+    if (!open) {
       setVisible(false);
       return;
     }
@@ -25,9 +30,9 @@ export default function SoundPrompt() {
       cancelAnimationFrame(id);
       window.removeEventListener('keydown', onKey);
     };
-  }, [showPrompt, disableSound]);
+  }, [open, disableSound]);
 
-  if (!showPrompt) return null;
+  if (!open) return null;
 
   return (
     <div className={`${styles.overlay} ${visible ? styles.isVisible : ''}`}>

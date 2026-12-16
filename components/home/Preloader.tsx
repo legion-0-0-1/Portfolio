@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import styles from './Preloader.module.css';
 
 const DURATION = 1500; // ms the counter takes to reach 100
@@ -8,10 +9,18 @@ const HOLD = 200; // ms to hold at 100 before wiping away
 const SEEN_KEY = 'preloader-seen';
 
 export default function Preloader() {
+  const pathname = usePathname();
+  // Visitors who land on the contact page get the form straight away, without the intro
+  const [landedOnContact] = useState(pathname === '/contact');
   const [count, setCount] = useState(0);
-  const [state, setState] = useState<'loading' | 'done' | 'skipped'>('loading');
+  const [state, setState] = useState<'loading' | 'done' | 'skipped'>(landedOnContact ? 'skipped' : 'loading');
 
   useEffect(() => {
+    if (landedOnContact) {
+      document.body.classList.add('loaded');
+      return;
+    }
+
     const finish = (how: 'done' | 'skipped') => {
       setState(how);
       document.body.classList.add('loaded');
@@ -58,7 +67,7 @@ export default function Preloader() {
       cancelAnimationFrame(frame);
       clearTimeout(doneTimer);
     };
-  }, []);
+  }, [landedOnContact]);
 
   return (
     <div

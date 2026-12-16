@@ -12,6 +12,7 @@ export default function Contact() {
     <PageShell eyebrow="CH.04 / GET IN TOUCH" title="Let's build something.">
       <div className={styles.grid}>
         <div>
+          <p className={styles.alias}>I&apos;m Dilpreet Singh, also known as Legion.</p>
           <p className={styles.lead}>
             Currently available for freelance projects and collaborations — Shopify stores, React/Next.js builds, and
             interactive front-ends. Send a message below or reach out directly.

@@ -17,6 +17,21 @@
   text-transform: uppercase;
 }
 
+/* Shares the label's line so nothing below moves when the hint appears */
+.labelRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+
+.hint {
+  font-size: 0.85rem;
+  line-height: 1;
+  color: var(--offwhite);
+}
+
 .input, .textarea {
   background: var(--carbon);
   border: 1px solid var(--divider);

@@ -81,6 +81,39 @@
   line-height: 1.5;
 }
 
+.link {
+  display: block;
+  width: fit-content;
+  margin-top: 4px;
+  padding: 8px 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--offwhite);
+  text-decoration: underline;
+  text-decoration-color: var(--crimson);
+  text-underline-offset: 5px;
+  transition: text-decoration-color 0.3s var(--ease-out);
+}
+
+/* The row turns crimson on hover, so the underline switches to stay visible */
+.row:hover .link {
+  text-decoration-color: var(--offwhite);
+}
+
+.link:focus-visible {
+  outline-color: var(--offwhite);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 /* Mobile: description sits under the title, aligned with it */
 @media (max-width: 767px) {
   .desc {
