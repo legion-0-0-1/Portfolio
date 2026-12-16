@@ -11,6 +11,12 @@
   }
 }
 
+.alias {
+  color: var(--offwhite);
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+
 .lead {
   color: #a3a3a3;
   line-height: 1.7;

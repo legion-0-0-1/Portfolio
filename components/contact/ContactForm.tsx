@@ -1,15 +1,30 @@
 'use client';
 
-import { useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import styles from './ContactForm.module.css';
 import { useSound } from '../system/SoundProvider';
 import { EMAIL } from '@/lib/constants';
 
 type Status = 'idle' | 'loading' | 'success' | 'error';
 
+const STORE_MARSHAL_SUBJECT = 'Help with my Store Marshal report';
+
+/**
+ * Tells the form whether the visitor came from Store Marshal (/contact?from=store-marshal).
+ * It renders nothing and sits in its own Suspense boundary, so the page stays static and the form
+ * itself is never swapped out while someone is typing.
+ */
+function ReferralCheck({ onChange }: { onChange: (fromStoreMarshal: boolean) => void }) {
+  const fromStoreMarshal = useSearchParams().get('from') === 'store-marshal';
+  useEffect(() => onChange(fromStoreMarshal), [fromStoreMarshal, onChange]);
+  return null;
+}
+
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>('idle');
   const [errorMsg, setErrorMsg] = useState('');
+  const [fromStoreMarshal, setFromStoreMarshal] = useState(false);
   const { chime, type } = useSound();
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -45,6 +60,10 @@ export default function ContactForm() {
 
   return (
     <form className={styles.form} onSubmit={handleSubmit} aria-describedby="form-status">
+      <Suspense fallback={null}>
+        <ReferralCheck onChange={setFromStoreMarshal} />
+      </Suspense>
+
       <div className={styles.group}>
         <label className={styles.label} htmlFor="name">Name</label>
         <input id="name" name="name" type="text" className={styles.input} required maxLength={120} autoComplete="name" placeholder="Jane Doe" onKeyDown={type} />
@@ -55,11 +74,17 @@ export default function ContactForm() {
       </div>
       <div className={styles.group}>
         <label className={styles.label} htmlFor="subject">Subject</label>
-        <input id="subject" name="subject" type="text" className={styles.input} required maxLength={200} placeholder="Project inquiry" onKeyDown={type} />
+        {/* A default, not a value: browsers ignore it once the visitor has typed in the field */}
+        <input id="subject" name="subject" type="text" className={styles.input} required maxLength={200} placeholder="Project inquiry" defaultValue={fromStoreMarshal ? STORE_MARSHAL_SUBJECT : undefined} onKeyDown={type} />
       </div>
       <div className={styles.group}>
-        <label className={styles.label} htmlFor="message">Message</label>
-        <textarea id="message" name="message" className={styles.textarea} required maxLength={5000} placeholder="Tell me about your project..." onKeyDown={type}></textarea>
+        <div className={styles.labelRow}>
+          <label className={styles.label} htmlFor="message">Message</label>
+          {fromStoreMarshal && (
+            <p id="message-hint" className={styles.hint}>Copied your findings? Paste them here.</p>
+          )}
+        </div>
+        <textarea id="message" name="message" className={styles.textarea} required maxLength={5000} placeholder="Tell me about your project..." aria-describedby={fromStoreMarshal ? 'message-hint' : undefined} onKeyDown={type}></textarea>
       </div>
 
       {/* Honeypot: hidden from people and screen readers; spam bots fill it in and get silently dropped */}

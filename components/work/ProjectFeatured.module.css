@@ -1,3 +1,10 @@
+.list {
+  --gap: clamp(20px, 2.4vw, 32px);
+  display: grid;
+  column-gap: var(--gap);
+  margin-bottom: calc(var(--gap) * -1);
+}
+
 .card {
   position: relative;
   border: 1px solid var(--divider);
@@ -5,7 +12,7 @@
   transition: border-color 0.4s var(--ease-out);
   border-radius: 8px;
   overflow: hidden;
-  max-width: 100%;
+  margin-bottom: var(--gap); /* not a row gap, which would also open up between the shared rows below */
 }
 
 .card:hover {
@@ -110,16 +117,6 @@
   opacity: 1;
 }
 
-.cornerGroupTop {
-  position: absolute;
-  top: 16px;
-  left: 16px;
-  right: 16px;
-  display: flex;
-  justify-content: space-between;
-  z-index: 10;
-}
-
 .cornerGroupBottom {
   position: absolute;
   bottom: 16px;
@@ -142,28 +139,49 @@
 }
 
 .body {
-  padding: clamp(24px, 4vw, 40px);
+  padding: clamp(24px, 2.2vw, 36px);
 }
 
-/* Desktop: screenshot and details side by side so the title, description and button are all above the fold */
-@media (min-width: 1024px) {
-  .card {
-    display: grid;
-    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+/* Side by side. Cards in a row share their inner rows (subgrid), so titles, buttons and details line up
+   even when one description is longer. */
+@media (min-width: 768px) {
+  .list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  .media {
-    aspect-ratio: auto;
-    height: 100%;
-    min-height: 440px;
-    border-bottom: 0;
-    border-right: 1px solid var(--divider);
+  .card {
+    display: grid;
+    grid-column: span 2;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
   }
 
   .body {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+  }
+
+  .actions {
+    align-content: flex-start;
+  }
+}
+
+/* Tablets stay at two across: centre the last card when it has no neighbour */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .card:last-child:nth-child(odd) {
+    grid-column: 2 / span 2;
+  }
+}
+
+/* Desktop: up to three across, with the rows worked out in lib/balanceRows.ts */
+@media (min-width: 1024px) {
+  .list {
+    grid-template-columns: repeat(var(--tracks), minmax(0, 1fr));
+  }
+
+  .card {
+    grid-column: var(--start) / span 2;
   }
 }
 
@@ -187,15 +205,20 @@
   margin-bottom: 28px;
 }
 
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
 .link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  align-self: flex-start;
   min-height: 48px;
   padding: 14px 24px;
-  margin-bottom: 36px;
   font-family: var(--font-mono);
   font-size: 0.8rem;
   letter-spacing: 0.04em;
@@ -224,8 +247,9 @@
 
 .metaGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 20px 24px;
   border-top: 1px solid var(--divider);
   padding-top: 24px;
 }
@@ -258,18 +282,9 @@
 }
 
 @media (max-width: 480px) {
-  .cornerGroupTop,
   .cornerGroupBottom {
-    top: auto;
     left: 10px;
     right: 10px;
-  }
-
-  .cornerGroupTop {
-    top: 10px;
-  }
-
-  .cornerGroupBottom {
     bottom: 10px;
   }
 

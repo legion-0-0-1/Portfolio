@@ -1,3 +1,5 @@
+import { PROJECTS, projectName } from "./projects";
+
 export type PaletteItem =
   | { label: string; hint: string; type: "view"; value: string }
   | { label: string; hint: string; type: "external"; value: string }
@@ -32,7 +34,12 @@ export const PALETTE_ITEMS: PaletteItem[] = [
   { label: "Email me", hint: "Link", type: "external", value: `mailto:${EMAIL}` },
   { label: "GitHub", hint: "Link", type: "external", value: "https://github.com/legion-0-0-1" },
   { label: "LinkedIn", hint: "Link", type: "external", value: "https://www.linkedin.com/in/-dilpreet--singh/" },
-  { label: "Section Forge", hint: "Project", type: "external", value: "https://section-forge.vercel.app/" },
+  ...PROJECTS.map((p) => ({
+    label: projectName(p),
+    hint: "Project",
+    type: "external" as const,
+    value: p.live,
+  })),
   { label: "Toggle sound", hint: "Action", type: "action", value: "toggle-sound" },
 ];
 
