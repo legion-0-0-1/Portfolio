@@ -17,7 +17,7 @@ const services: Service[] = [
   { index: '06', title: 'Technical Consulting', desc: 'Helping teams choose the right stack and resolve technical debt.' },
 ];
 
-const developingTags = ['Headless CMS', 'Node.js', 'App Development', 'UI/UX Design'];
+const developingTags = ['Headless CMS', 'App Development', 'UI/UX Design'];
 
 export default function ServiceRow() {
   return (

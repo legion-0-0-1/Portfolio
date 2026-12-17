@@ -25,7 +25,7 @@ export default function Preloader() {
       setState(how);
       document.body.classList.add('loaded');
       try {
-        sessionStorage.setItem(SEEN_KEY, '1');
+        localStorage.setItem(SEEN_KEY, '1');
       } catch {
         /* ignore */
       }
@@ -33,13 +33,13 @@ export default function Preloader() {
 
     let seen = false;
     try {
-      seen = sessionStorage.getItem(SEEN_KEY) === '1';
+      seen = localStorage.getItem(SEEN_KEY) === '1';
     } catch {
       /* ignore */
     }
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Already seen this session, or the user prefers less motion: get out of the way immediately.
+    // Already seen on an earlier visit, or the user prefers less motion: get out of the way immediately.
     if (seen || prefersReduced) {
       finish('skipped');
       return;

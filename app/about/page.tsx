@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import PageShell from '@/components/chrome/PageShell';
+import PageCta from '@/components/chrome/PageCta';
 import { pageMetadata } from '@/lib/site';
 import Timeline from '@/components/about/Timeline';
 import SkillsGrid from '@/components/about/SkillsGrid';
@@ -22,6 +23,7 @@ export default function About() {
     >
       <Timeline />
       <SkillsGrid />
+      <PageCta />
     </PageShell>
   );
 }

@@ -1,0 +1,51 @@
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  margin-top: clamp(64px, 8vw, 112px);
+  padding-top: clamp(40px, 5vw, 64px);
+  border-top: 1px solid var(--divider);
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.2vw, 2.6rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.text {
+  margin-top: 12px;
+  color: #a3a3a3;
+  line-height: 1.6;
+}
+
+.button {
+  display: inline-block;
+  padding: 16px 32px;
+  background: var(--offwhite);
+  color: var(--void);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-align: center;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transition: background 0.3s, color 0.3s;
+}
+
+.button:hover {
+  background: var(--crimson);
+  color: var(--offwhite);
+}
+
+@media (max-width: 640px) {
+  .button {
+    width: 100%;
+  }
+}

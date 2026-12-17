@@ -27,7 +27,7 @@ export const PROJECTS: Project[] = [
     category: 'Web/Product',
     view: 'Editor view',
     year: '2026',
-    role: 'Developer, Designer, Ideator',
+    role: 'Design and development',
     tech: 'React, TypeScript, Tailwind CSS',
   },
   {
@@ -41,7 +41,7 @@ export const PROJECTS: Project[] = [
     category: 'Shopify/Tool',
     view: 'Home page',
     year: '2026',
-    role: 'Developer, Designer, Ideator',
+    role: 'Design and development',
     tech: 'JavaScript, Node.js, Lighthouse, Cloudflare Workers',
   },
 ];

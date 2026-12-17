@@ -7,8 +7,9 @@
   transition: clip-path 0.85s var(--ease-wipe);
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: var(--pad);
+  padding: calc(var(--header-h) + 16px) var(--pad) 24px;
+  overflow-y: auto; /* short screens, e.g. a phone held sideways */
+  overscroll-behavior: contain;
   pointer-events: none;
 }
 
@@ -21,6 +22,40 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
+  margin: auto 0; /* centred while there's room, scrollable when there isn't */
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 28px;
+  margin-top: 32px;
+  padding-top: 12px;
+  border-top: 1px solid var(--divider);
+}
+
+.contactLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: #a3a3a3;
+  transition: color 0.3s;
+}
+
+.contactLink:hover {
+  color: var(--offwhite);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 .linkWrapper {
