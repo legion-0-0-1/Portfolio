@@ -36,7 +36,7 @@ export const SITE = {
     'portfolio',
   ],
   sameAs: CONTACT_LINKS.filter((l) => l.type === 'url').map((l) => l.href),
-  skills: ['Web Development', 'Shopify', 'Liquid', 'Headless Commerce', 'React', 'Next.js', 'JavaScript', 'TypeScript', 'Three.js', 'WebGL', 'CSS Animation', 'Frontend Performance'],
+  skills: ['Web Development', 'Shopify', 'Liquid', 'Headless Commerce', 'React', 'Next.js', 'JavaScript', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Cloudflare Workers', 'Three.js', 'WebGL', 'CSS Animation', 'Frontend Performance'],
 };
 
 export const absoluteUrl = (path = '/') => `${SITE_URL}${path === '/' ? '' : path}`;

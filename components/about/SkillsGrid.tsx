@@ -2,10 +2,10 @@ import styles from './SkillsGrid.module.css';
 
 export default function SkillsGrid() {
   const skills = [
-    { heading: 'Frontend', items: ['HTML/CSS', 'JavaScript', 'React', 'Next.js'] },
+    { heading: 'Frontend', items: ['HTML/CSS', 'JavaScript', 'TypeScript', 'React', 'Next.js', 'Tailwind CSS'] },
     { heading: 'E-commerce', items: ['Shopify', 'Liquid', 'Headless Commerce'] },
     { heading: 'Motion & 3D', items: ['CSS Animations', 'Three.js', 'WebGL'] },
-    { heading: 'Tools', items: ['Git', 'Figma', 'VS Code'] },
+    { heading: 'Backend & Tools', items: ['Node.js', 'Cloudflare Workers', 'Git', 'Figma', 'VS Code'] },
   ];
   
   return (

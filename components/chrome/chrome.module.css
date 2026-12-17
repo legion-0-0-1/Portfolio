@@ -11,9 +11,9 @@
   justify-content: space-between;
   padding: 0 var(--pad);
   border-bottom: 1px solid var(--divider);
-  background: rgba(5, 5, 5, 0.82);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(5, 5, 5, 0.9);
+  /* Unprefixed only: the build adds -webkit- itself, and drops this one if both are written here */
+  backdrop-filter: blur(16px);
   transition: background 0.3s, border-color 0.3s;
 }
 
@@ -257,6 +257,13 @@
   }
 }
 
+/* Touch devices of any size: no keyboard, so no shortcut */
+@media (pointer: coarse) {
+  .hudChip {
+    display: none;
+  }
+}
+
 /* HUD CORNERS */
 .corner {
   position: fixed;
@@ -271,6 +278,12 @@
   margin: -3px -6px;
   background: rgba(5, 5, 5, 0.75);
   border-radius: 2px;
+  transition: opacity 0.3s var(--ease-out);
+}
+
+/* Out of the way once the page scrolls underneath */
+.cornerHidden {
+  opacity: 0;
 }
 
 @media (max-width: 1023px) {

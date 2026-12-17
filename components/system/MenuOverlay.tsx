@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useMenu } from './MenuProvider';
 import { usePageTransition } from './PageTransition';
-import { NAV_ITEMS } from '@/lib/constants';
+import { CONTACT_LINKS, NAV_ITEMS } from '@/lib/constants';
 import { usePathname } from 'next/navigation';
 import styles from './MenuOverlay.module.css';
 
@@ -34,15 +34,11 @@ export default function MenuOverlay() {
           ...(trigger ? [trigger] : []),
         ];
         if (focusable.length === 0) return;
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
+        // The Close button comes before the menu in the page, so every step is moved by hand
+        e.preventDefault();
+        const current = focusable.indexOf(document.activeElement as HTMLElement);
+        const next = e.shiftKey ? (current <= 0 ? focusable.length : current) - 1 : (current + 1) % focusable.length;
+        focusable[next].focus();
       }
     };
 
@@ -97,6 +93,27 @@ export default function MenuOverlay() {
           );
         })}
       </nav>
+
+      <ul className={styles.contact}>
+        {CONTACT_LINKS.map((link) => (
+          <li key={link.label}>
+            <a
+              href={link.href}
+              className={styles.contactLink}
+              {...(link.type === 'url' && { target: '_blank', rel: 'noopener noreferrer' })}
+            >
+              {link.type === 'mailto' ? link.display : link.label}
+              {link.type === 'url' && (
+                <>
+                  {' '}
+                  <span aria-hidden="true">↗</span>
+                  <span className={styles.srOnly}> (opens in a new tab)</span>
+                </>
+              )}
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

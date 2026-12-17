@@ -12,7 +12,7 @@ export default function SoundPrompt() {
   // unanswered (nothing is saved), so it's still asked on the next page they open.
   const open = showPrompt && pathname !== '/contact';
   const [visible, setVisible] = useState(false);
-  const primaryRef = useRef<HTMLButtonElement>(null);
+  const mutedRef = useRef<HTMLButtonElement>(null);
 
   // Mount first, then flip the class on the next frame so the fade-in transition actually runs
   useEffect(() => {
@@ -22,7 +22,8 @@ export default function SoundPrompt() {
     }
     const id = requestAnimationFrame(() => {
       setVisible(true);
-      primaryRef.current?.focus({ preventScroll: true });
+      // Start on the quiet option, so a stray Enter or Space never turns sound on
+      mutedRef.current?.focus({ preventScroll: true });
     });
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && disableSound();
     window.addEventListener('keydown', onKey);
@@ -43,10 +44,10 @@ export default function SoundPrompt() {
           bottom of the screen.
         </p>
         <div className={styles.buttons}>
-          <button type="button" className={`${styles.btn} ${styles.btnSecondary}`} onClick={disableSound}>
+          <button ref={mutedRef} type="button" className={`${styles.btn} ${styles.btnSecondary}`} onClick={disableSound}>
             Keep Muted
           </button>
-          <button ref={primaryRef} type="button" className={`${styles.btn} ${styles.btnPrimary}`} onClick={enableSound}>
+          <button type="button" className={`${styles.btn} ${styles.btnPrimary}`} onClick={enableSound}>
             Enable Sound
           </button>
         </div>

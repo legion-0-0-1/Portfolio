@@ -126,6 +126,7 @@ body {
 
 /* Thin, on-brand scrollbars */
 html {
+  scrollbar-gutter: stable; /* pages without a scrollbar keep its space, so nothing shifts sideways */
   scrollbar-width: thin;
   scrollbar-color: var(--divider-bright) var(--void);
 }

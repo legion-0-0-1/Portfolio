@@ -1,5 +1,14 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import PageShell from '@/components/chrome/PageShell';
+
+export const metadata: Metadata = {
+  title: 'Page not found',
+  description: 'This page does not exist or has moved.',
+  // Replace the site-wide values: a missing page shouldn't be indexed or point at the home page
+  robots: { index: false, follow: true },
+  alternates: {},
+};
 
 export default function NotFound() {
   return (
